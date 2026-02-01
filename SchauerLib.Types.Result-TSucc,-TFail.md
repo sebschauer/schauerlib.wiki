@@ -5,8 +5,12 @@ Classes:
 Result<TSucc, TFail>
    |
    +-- Success<TSucc, TFail>
+   |      |
+   |      +-- Success<TSucc> (TFail = Exception)
    |
    +-- Failure<TSucc, TFail>
+          |
+          +-- Failure<TSucc> (TFail = Exception)
 ```
 
 ## `Result<TSucc, TFail>`
@@ -51,3 +55,29 @@ Returns `successTransformer(result.Value)` if `result` is of `Success<TSuccIn, E
 
 #### `Result<TSuccOut, Exception> Bind<TSuccIn, TSuccOut, TState>(this Result<TSuccIn, Exception> result, Func<TSuccIn, TState, Result<TSuccOut, Exception>> successTransformer, TState state)`
 Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSuccIn, Exception>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, Exception>`.
+
+## `Success<TSucc, TFail>`
+
+The data structure representing success (with generic failure type).
+
+### Properties
+
+#### `TSucc Value`
+The encapsulated data.
+
+### Methods
+
+#### `static Failure<TSucc, TFail> GetFailure<TFail>(TFail failData)`
+Creates a failure object; useful for fluent notation: ```Result<int, MyError> err = Success<int>.GetFailure(new MyError());```
+
+## `Success`
+
+Static class for constructing success objects with failure type `Exception` fluently: ```Success<int> success = Success.Of(5);```
+
+### Methods
+
+#### `static Success<TSucc> Of<TSucc>(TSucc value)`
+Wraps `value` into a `Success<TSucc, Exception>` object.
+
+
+
