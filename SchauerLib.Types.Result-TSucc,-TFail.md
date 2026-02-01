@@ -80,4 +80,15 @@ Static class for constructing success objects with failure type `Exception` flue
 Wraps `value` into a `Success<TSucc, Exception>` object.
 
 
+## `Failure<TSucc, TFail>`
 
+Represents a failure with wrapped faildata.
+
+### Properties
+
+#### `TFail FailData`
+The content of the failure.
+
+## `Failure`
+
+Static class for creating objects with non-generic failure type `Exception` fluently: ```Result<int, Exception> failure = Failure.Of<int>(new OutOfBoundsException());```
