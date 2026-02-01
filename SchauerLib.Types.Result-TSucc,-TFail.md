@@ -43,6 +43,11 @@ Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSu
 #### `TOut Reduce<TSucc, TFail, TOut>(this Result<TSucc, TFail> result, Func<TSucc, TOut> successReducer, Func<TFail, TOut> failureReducer)`
 Returns `successReducer(result.Value)` if `result` is of `Success<TSucc, TFail>` type, otherwise `failureReducer(result.FailData)`.
 
-
 #### `TOut Reduce<TSucc, TFail, TOut, TState>(this Result<TSucc, TFail> result, Func<TSucc, TState, TOut> successReducer, Func<TFail, TOut> failureReducer, TState state)`
 Returns `successReducer(result.Value, state)` if `result` is of `Success<TSucc, TFail>` type, otherwise `failureReducer(result.FailData)`.
+
+#### `Result<TSuccOut, Exception> Bind<TSuccIn, TSuccOut>(this Result<TSuccIn, Exception> result, Func<TSuccIn, Result<TSuccOut, Exception>> successTransformer)`
+Returns `successTransformer(result.Value)` if `result` is of `Success<TSuccIn, Exception>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, Exception>`.
+
+#### `Result<TSuccOut, Exception> Bind<TSuccIn, TSuccOut, TState>(this Result<TSuccIn, Exception> result, Func<TSuccIn, TState, Result<TSuccOut, Exception>> successTransformer, TState state)`
+Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSuccIn, Exception>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, Exception>`.
