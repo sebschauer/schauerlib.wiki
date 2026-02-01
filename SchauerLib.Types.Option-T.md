@@ -64,4 +64,7 @@ A singleton class: Per type `T` only one `None<T>` exists (_the_ `None<int>`).
 
 Static class for getting the `None<T>` object by calling ```None<int> none = None.Of<int>();```.
 
+### Methods
 
+#### `static None<T> Of<T>()`
+Returns the `None<T>` object instance.
