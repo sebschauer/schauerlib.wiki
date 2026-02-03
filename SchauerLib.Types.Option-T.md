@@ -21,20 +21,33 @@ Represents a structure which MAYBE contains an object of type `T`.
 
 ### Extension methods
 
-#### `Some<T> ToOptionSome(this T value)`
+#### ToOptionSome 
+
+`Some<T> ToOptionSome(this T value)`
+
 Wraps `value` into a `Some<T>` object.
 
-#### `None<T> ToOptionNone(this T value)`
+#### ToOptionNone 
+
+`None<T> ToOptionNone(this T value)`
+
 Returns the `None<T>` object.
 
-#### `Option<TOut> Bind<TIn, TOut>(this Option<TIn> option, Func<TIn, Option<TOut>> function)`
-Returns `function(option)` if `option` is `Some<TIn>`, otherwise returns `None<TOut>`.
+#### Bind
 
-#### Option<TOut> Bind<TIn, TState, TOut>(this Option<TIn> option, Func<TIn, TState, Option<TOut>> function, TState state)
-Returns `function(option, state)` if `option` is `Some<TIn>`, otherwise returns `None<TOut>`.
+Applies a function to the result's data if result is `Some`.
 
-#### TOut Reduce<TIn, TOut>(this Option<TIn> option, Func<TIn, TOut> someReducer, TOut noneValue)
-Returns `someReducer(option)` if `option` is `Some<TIn>`, otherwise returns `noneValue`.
+- `Option<TOut> Bind<TIn, TOut>(this Option<TIn> option, Func<TIn, Option<TOut>> function)`
+  
+  Returns `function(option)` if `option` is `Some<TIn>`, otherwise returns `None<TOut>`.
+
+- `Option<TOut> Bind<TIn, TState, TOut>(this Option<TIn> option, Func<TIn, TState, Option<TOut>> function, TState state)`
+  
+  Returns `function(option, state)` if `option` is `Some<TIn>`, otherwise returns `None<TOut>`.
+
+- `TOut Reduce<TIn, TOut>(this Option<TIn> option, Func<TIn, TOut> someReducer, TOut noneValue)`
+  
+  Returns `someReducer(option)` if `option` is `Some<TIn>`, otherwise returns `noneValue`.
 
 
 ## `Some<T>`
