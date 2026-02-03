@@ -27,34 +27,53 @@ There are some static classes included which set `TFail` to `Exception` due to t
 #### `bool IsFailure`
 `true` if the `Result<TSucc, TFail>` object is a `Failure<TSucc, TFail>` object, otherwise `false`.
 
-### `object? Content`
+#### `object? Content`
 The content of the child object, either `TSucc Value` or `TFail FailData`.
 
 ### Extension methods
 
-#### `Result<TSuccOut, TFail> Bind<TSuccIn, TSuccOut, TFail>(this Result<TSuccIn, TFail> result, Func<TSuccIn, Result<TSuccOut, TFail>> succesTransformer)`
-Returns `successTransformer(result.Value)` if `result` is of `Success<TSucc, TFail>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, TFail>`.
+#### Bind (generic)
 
-#### `Result<TSuccOut, TFail> Bind<TSuccIn, TSuccOut, TFail, TState>(this Result<TSuccIn, TFail> result, Func<TSuccIn, TState, Result<TSuccOut, TFail>> succesTransformer, TState state)`
-Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSucc, TFail>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, TFail>`.
+Applies a function to result's value if result is `Success`. Various overloads with state applied to the function as well as a function transforming the faildata.
 
-#### `Result<TSuccOut, TFailOut> Bind<TSuccIn, TFailIn, TSuccOut, TFailOut>(this Result<TSuccIn, TFailIn> result, Func<TSuccIn, Result<TSuccOut, TFailOut>> succesTransformer, Func<TFailIn, Result<TSuccOut, TFailOut>> failureTransformer)`
-Returns `successTransformer(result.Value)` if `result` is of `Success<TSucc, TFail>` type. Otherwise `failureTransformer(result.FailData)` will be returned.
+- `Result<TSuccOut, TFail> Bind<TSuccIn, TSuccOut, TFail>(this Result<TSuccIn, TFail> result, Func<TSuccIn, Result<TSuccOut, TFail>> succesTransformer)`
 
-#### `Result<TSuccOut, TFailOut> Bind<TSuccIn, TFailIn, TSuccOut, TFailOut, TState>(this Result<TSuccIn, TFailIn> result, Func<TSuccIn, TState, Result<TSuccOut, TFailOut>> succesTransformer, Func<TFailIn, Result<TSuccOut, TFailOut>> failureTransformer, TState state)`
-Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSucc, TFail>` type. Otherwise `failureTransformer(result.FailData)` will be returned.
+  Returns `successTransformer(result.Value)` if `result` is of `Success<TSucc, TFail>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, TFail>`.
 
-#### `TOut Reduce<TSucc, TFail, TOut>(this Result<TSucc, TFail> result, Func<TSucc, TOut> successReducer, Func<TFail, TOut> failureReducer)`
-Returns `successReducer(result.Value)` if `result` is of `Success<TSucc, TFail>` type, otherwise `failureReducer(result.FailData)`.
+- `Result<TSuccOut, TFail> Bind<TSuccIn, TSuccOut, TFail, TState>(this Result<TSuccIn, TFail> result, Func<TSuccIn, TState, Result<TSuccOut, TFail>> succesTransformer, TState state)`
 
-#### `TOut Reduce<TSucc, TFail, TOut, TState>(this Result<TSucc, TFail> result, Func<TSucc, TState, TOut> successReducer, Func<TFail, TOut> failureReducer, TState state)`
-Returns `successReducer(result.Value, state)` if `result` is of `Success<TSucc, TFail>` type, otherwise `failureReducer(result.FailData)`.
+  Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSucc, TFail>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, TFail>`.
 
-#### `Result<TSuccOut, Exception> Bind<TSuccIn, TSuccOut>(this Result<TSuccIn, Exception> result, Func<TSuccIn, Result<TSuccOut, Exception>> successTransformer)`
-Returns `successTransformer(result.Value)` if `result` is of `Success<TSuccIn, Exception>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, Exception>`.
+- `Result<TSuccOut, TFailOut> Bind<TSuccIn, TFailIn, TSuccOut, TFailOut>(this Result<TSuccIn, TFailIn> result, Func<TSuccIn, Result<TSuccOut, TFailOut>> succesTransformer, Func<TFailIn, Result<TSuccOut, TFailOut>> failureTransformer)`
 
-#### `Result<TSuccOut, Exception> Bind<TSuccIn, TSuccOut, TState>(this Result<TSuccIn, Exception> result, Func<TSuccIn, TState, Result<TSuccOut, Exception>> successTransformer, TState state)`
-Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSuccIn, Exception>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, Exception>`.
+  Returns `successTransformer(result.Value)` if `result` is of `Success<TSucc, TFail>` type. Otherwise `failureTransformer(result.FailData)` will be returned.
+
+- `Result<TSuccOut, TFailOut> Bind<TSuccIn, TFailIn, TSuccOut, TFailOut, TState>(this Result<TSuccIn, TFailIn> result, Func<TSuccIn, TState, Result<TSuccOut, TFailOut>> succesTransformer, Func<TFailIn, Result<TSuccOut, TFailOut>> failureTransformer, TState state)`
+
+  Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSucc, TFail>` type. Otherwise `failureTransformer(result.FailData)` will be returned.
+
+#### Bind (Exception failure type)
+
+- `Result<TSuccOut, Exception> Bind<TSuccIn, TSuccOut>(this Result<TSuccIn, Exception> result, Func<TSuccIn, Result<TSuccOut, Exception>> successTransformer)`
+
+  Returns `successTransformer(result.Value)` if `result` is of `Success<TSuccIn, Exception>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, Exception>`.
+
+- `Result<TSuccOut, Exception> Bind<TSuccIn, TSuccOut, TState>(this Result<TSuccIn, Exception> result, Func<TSuccIn, TState, Result<TSuccOut, Exception>> successTransformer, TState state)`
+
+  Returns `successTransformer(result.Value, state)` if `result` is of `Success<TSuccIn, Exception>` type. Otherwise `result.FailData` will be returned, enveloped in the new Type `Failure<TSuccOut, Exception>`.
+
+#### Reduce
+
+Transforms a result to a given type by functions for the success and the failure case.
+
+- `TOut Reduce<TSucc, TFail, TOut>(this Result<TSucc, TFail> result, Func<TSucc, TOut> successReducer, Func<TFail, TOut> failureReducer)`
+
+  Returns `successReducer(result.Value)` if `result` is of `Success<TSucc, TFail>` type, otherwise `failureReducer(result.FailData)`.
+
+- `TOut Reduce<TSucc, TFail, TOut, TState>(this Result<TSucc, TFail> result, Func<TSucc, TState, TOut> successReducer, Func<TFail, TOut> failureReducer, TState state)`
+
+  Returns `successReducer(result.Value, state)` if `result` is of `Success<TSucc, TFail>` type, otherwise `failureReducer(result.FailData)`.
+
 
 ## `Success<TSucc, TFail>`
 
