@@ -1,10 +1,10 @@
 This is a collection of three packages, containing extended assertion logic for unit tests.
 
-- [Assertions.Xunit](assertions-xunit): Delivers assertion extensions for XUnit 3
-- [Assertions.MsTest](assertions-mstest): Delivers assertion extensions for MsTest
-- [Assertions.Core](url): Required by the packages above. Shared logic.
+- [Assertions.Xunit](#assertionsxunit): Delivers assertion extensions for XUnit 3
+- [Assertions.MsTest](#assertionsmstest): Delivers assertion extensions for MsTest
+- Assertions.Core: Required by the packages above. Shared logic.
 
-The extensions itself are documented [here](extensions); the invocation in context of the specific framework is documented under [XUnit](assertions-xunit) [MsTest](assertions-mstest).
+The extensions itself are documented [here](#extensions); the invocation in context of the specific framework is documented under [XUnit](#assertionsxunit) and [MsTest](#assertionsmstest).
 
 ## Assertions.Xunit
 
