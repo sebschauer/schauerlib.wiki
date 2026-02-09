@@ -112,3 +112,5 @@ Calling `Assert.[If|IfPass|IfFail](...)` returns an `IfThenCollector` containing
 - and a method `IfThenElseCollector Then(Action thenAction)`.
 
 The returned `IfThenElseCollector` has a method `Else(Action elseAction)`.
+
+During runtime `ifAction` is invoked, and depending on whether this throws an exception and the value of `checkThenOnPass` either `thenAction` or `elseAction` is invoked.
