@@ -4,3 +4,6 @@ SchauerLib is a collection of various small functions and types which I needed t
 
 - [SchauerLib.Types](SchauerLib.Types)
 - [SchauerLib.Extensions](SchauerLib.Extensions)
+- [SchauerLib.Assertions.Xunit](SchauerLib.Assertions)
+- [SchauerLib.Assertions.MsTest](SchauerLib.Assertions)
+- [SchauerLib.Assertions.Core](SchauerLib.Assertions)
