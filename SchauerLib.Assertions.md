@@ -4,7 +4,7 @@ This is a collection of three packages, containing extended assertion logic for 
 - [Assertions.MsTest](#assertionsmstest): Delivers assertion extensions for MsTest
 - Assertions.Core: Required by the packages above. Shared logic.
 
-The extensions itself are documented [here](#extensions); the invocation in context of the specific framework is documented under [XUnit](#assertionsxunit) and [MsTest](#assertionsmstest).
+The extensions itself are documented under [Extensions](#extensions); the invocation in context of the specific framework is documented under [XUnit](#assertionsxunit) and [MsTest](#assertionsmstest).
 
 ## Assertions.Xunit
 
