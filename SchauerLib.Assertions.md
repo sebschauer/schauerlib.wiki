@@ -1,34 +1,11 @@
 This is a collection of three packages, containing extended assertion logic for unit tests.
 
-- [Assertions.Xunit](#assertionsxunit): Delivers assertion extensions for XUnit 3
-- [Assertions.MsTest](#assertionsmstest): Delivers assertion extensions for MsTest
-- Assertions.Core: Required by the packages above. Shared logic.
+- [SchauerLib.Assertions.Xunit](#schauerlibassertionsxunit): Delivers assertion extensions for XUnit 3
+- [SchauerLib.Assertions.MsTest](#schauerlibassertionsmstest): Delivers assertion extensions for MsTest
+- [SchauerLib.Assertions.Core](#schauerlibassertionscore): Required by the packages above. Shared logic.
 
 The extensions itself are documented under [Extensions](#extensions); the invocation in context of the specific framework is documented under [XUnit](#assertionsxunit) and [MsTest](#assertionsmstest).
 
-## Assertions.Xunit
-
-This package contains some XUnit 3 extensions. They are invoked by `Assert.<extension>;`. Example, given a class `PrimeNumbers`:
-
-```
-var p = PrimeNumbers.Next();
-Assert
-  .If(() => Assert.Equal(0, p % 2))
-  .Then(() => Assert.Equal(2, p))
-  .Else(() => Assert.NotEqual(1, p));
-```
-
-## Assertions.MsTest
-
-This package contains some MsTest extensions. They are invoked by `Assert.That.<extension>;`. Example:
-
-```
-var p = PrimeNumbers.Next();
-Assert.That
-  .If(() => Assert.Equal(0, p % 2))
-  .Then(() => Assert.Equal(2, p))
-  .Else(() => Assert.NotEqual(1, p));
-```
 
 ## Extensions
 
@@ -89,3 +66,49 @@ Assert
 ```
 
 `Else` is optional. If the `IfFail` assertion fails, then the `Then` assertion is tested, otherwise the `Else` assertion, if available.
+
+
+## SchauerLib.Assertions.Xunit
+
+This package contains some XUnit 3 extensions. They are invoked by `Assert.<extension>;`. Example, given a class `PrimeNumbers`:
+
+```
+var p = PrimeNumbers.Next();
+Assert
+  .If(() => Assert.Equal(0, p % 2))
+  .Then(() => Assert.Equal(2, p))
+  .Else(() => Assert.NotEqual(1, p));
+```
+
+## SchauerLib.Assertions.MsTest
+
+This package contains some MsTest extensions. They are invoked by `Assert.That.<extension>;`. Example:
+
+```
+var p = PrimeNumbers.Next();
+Assert.That
+  .If(() => Assert.Equal(0, p % 2))
+  .Then(() => Assert.Equal(2, p))
+  .Else(() => Assert.NotEqual(1, p));
+```
+
+## SchauerLib.Assertions.Core
+
+This package contains the shared logic of the packages above.
+
+### CombinedAssertionsRunner (class)
+
+Static class, containing 
+- a method `(bool Success, Exception? exception) RunAction(Action action)` to run an action and return success (passed/failed) and the exception in the latter case;
+- a method `void RunAssertions(IEnumerable<Action> actions, int? minMatches, int? maxMatches)` running the actions from the list, counting matches, and throwing an exception if the number of passed actions are not between `minMatches` and `maxMatches`, if not `null`. 
+
+  There is an overload `void RunAssertions(int? min, int? max, Action firstAssert, Action secondAssert, params Action[] moreAsserts)` as well.
+
+### IfThenCollector, IfThenElseCollector (classes)
+
+Calling `Assert.[If|IfPass|IfFail](...)` returns an `IfThenCollector` containing 
+- the `Action ifAction`, 
+- a parameter `bool checkThenOnPass` describing whether this is the result of `IfPass` or `IfFail`,
+- and a method `IfThenElseCollector Then(Action thenAction)`.
+
+The returned `IfThenElseCollector` has a method `Else(Action elseAction)`.
